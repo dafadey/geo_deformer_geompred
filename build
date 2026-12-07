@@ -1,0 +1,8 @@
+#!/bin/bash
+g++ -O3 -g -I../adhoc_brep_kernel/ ../adhoc_brep_kernel/point.cpp test_simple.cpp -o simple
+g++ -O3 -g -I./ -I../adhoc_brep_kernel/ ../adhoc_brep_kernel/point.cpp test.cpp -o test
+GV=/home/dan/geomView
+g++ -O3 -g -I./ -I../adhoc_brep_kernel/ ../adhoc_brep_kernel/point.cpp -I${GV} deformUItool.cpp ${GV}/libgeom_view.a -lGL -lglfw -lGLEW -lpng -o deform
+
+#./deform ../models/aface.k
+#ffmpeg -f image2 -framerate 25 -i deform_%05d.png -vcodec libx265 -crf 22 out.mp4
